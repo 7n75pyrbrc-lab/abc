@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f6">
+  <meta name="description" content="Interaktives Lernmodell zu genetischem Fingerabdruck, PCR, STR und VNTR für Biologie Q2.">
+  <title>Genetischer Fingerabdruck | Biologie Q2</title>
+  <style>
+    :root{color-scheme:light;--ink:#171a18;--muted:#505752;--line:#cbd1cd;--surface:#fff;--wash:#f3f5f4;--accent:#315b78;--accent-wash:#e8eef2;--match:#315b78;--diff:#7c3127;--shadow:0 6px 22px #0000000a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7f6;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{touch-action:manipulation;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #47799a;outline-offset:2px}
+    .wrap{width:min(100%,1080px);margin:0 auto;padding:18px clamp(14px,3vw,30px) 42px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:var(--muted);font-size:.87rem}.mark{font-weight:750;color:var(--ink);letter-spacing:.04em}.hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}.kicker{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--muted)}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.05em;margin:8px 0 12px}.hero p{max-width:720px;color:#424a45;margin:0}.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{border:1px solid var(--line);padding:5px 10px;border-radius:99px;background:#fff;font-size:.82rem;color:#37413b}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.step{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;min-height:54px;padding:10px 12px;text-align:left;font-weight:680;line-height:1.25}.step small{display:block;color:var(--muted);font-weight:500;font-size:.78rem;margin-bottom:2px}.step[aria-selected=true]{border-color:var(--accent);background:var(--accent-wash);box-shadow:inset 0 0 0 1px var(--accent)}
+    .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3vw,28px);box-shadow:var(--shadow)}.panel.active{display:block}.panel h2{font-size:clamp(1.45rem,3.4vw,2rem);letter-spacing:-.035em;margin:0 0 8px}.panel h3{font-size:1.12rem;margin:20px 0 7px}.lead{color:var(--muted);max-width:760px;margin:0 0 16px}.casebox,.callout{background:var(--wash);border-left:4px solid #616b65;padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}.casebox p,.callout p{margin:5px 0 0}.samplegrid,.ingredient-grid,.compare-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.sample,.ingredient,.compare-box{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff;min-width:0}.sample b,.ingredient b,.compare-box b{display:block}.sample small,.ingredient small,.compare-box small{color:var(--muted);display:block;margin-top:4px}.sample-code{font-variant-numeric:tabular-nums;font-weight:780}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700}.btn.primary{background:#222724;color:#fff;border-color:#222724}.btn:disabled{opacity:.55;cursor:not-allowed}.ingredient{display:flex;flex-direction:column;justify-content:space-between;gap:11px;background:#fbfcfb}.ingredient.added{background:#eef1ef;border-color:#616b65}.ingredient button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:680;color:var(--ink)}.tube{border:1px dashed #737b76;background:#fafbfa;border-radius:15px;padding:14px}.tube-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.tube-chip{border:1px solid #8a928d;background:white;border-radius:99px;padding:5px 10px;font-size:.86rem}.status{min-height:26px;margin-top:10px;font-weight:650}.ok{color:#254e38}.hint{color:#714218}.phasebar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.phase{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;transition:background .25s,border-color .25s}.phase.current{background:var(--accent-wash);border-color:var(--accent)}.phase b{display:block}.temp{font-weight:800;font-variant-numeric:tabular-nums}.copybox{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--wash);padding:12px 15px;border-radius:12px}.copycount{font-size:1.65rem;font-weight:800;font-variant-numeric:tabular-nums}.section-note{font-size:.9rem;color:var(--muted);margin:9px 0 0}.repeat-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}.repeat-controls label{font-weight:650}.repeat-controls select,.repeat-controls input{min-height:44px;border:1px solid #8a928d;border-radius:10px;padding:8px 11px;background:#fff;color:var(--ink)}.repeat-controls input[type=range]{padding:0;accent-color:var(--accent);width:min(320px,100%)}.sequence{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0;min-height:38px;align-items:center}.repeat-unit{border:1px solid #555e58;background:#f0f2f0;padding:5px 8px;border-radius:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem}.equation{font-variant-numeric:tabular-nums;font-weight:720}.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.compare-box{background:#fafbfa}.compare-box h3{margin:0 0 5px}.compare-box .metric{font-size:1.12rem;font-weight:800}.sources{font-size:.85rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--line);margin-top:18px}.sources a{color:inherit;text-underline-offset:2px}.locus-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.locus-btn{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-weight:680}.locus-btn[aria-pressed=true]{background:var(--accent-wash);border-color:var(--accent)}.gel-shell{background:#fff;border:1px solid var(--line);border-radius:15px;padding:8px;margin:12px 0}.gel{display:block;width:100%;height:auto}.gel .background{fill:#f4f5f4;stroke:#626a65;stroke-width:1}.gel .guide{stroke:#d2d7d4;stroke-width:1}.gel .axis{stroke:#373d39;stroke-width:1.3}.gel text{font-family:system-ui,sans-serif;fill:#222825}.gel .small-label{font-size:12px}.gel .lane-label{font-size:14px;font-weight:650;text-anchor:middle}.gel .band{stroke-width:8;stroke-linecap:round}.gel .band.neutral{stroke:#626a65}.gel .band.match{stroke:var(--match)}.gel .band.diff{stroke:var(--diff)}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin:7px 0}.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--match)}.swatch.diff{background:var(--diff)}.profile-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}.profile-table th,.profile-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}.profile-table th{font-size:.85rem;background:var(--wash)}.answerbox{display:grid;gap:10px;max-width:680px;margin-top:18px}.answerbox label{font-weight:680}.answerbox select,.answerbox textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #8a928d;border-radius:11px;background:#fff;color:var(--ink)}.answerbox textarea{min-height:84px;resize:vertical}.feedback{min-height:48px;padding:12px;border-radius:12px;background:var(--wash);margin-top:12px}.feedback:empty{display:none}.footer{margin-top:18px;text-align:center;color:var(--muted);font-size:.82rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.samplegrid,.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phasebar{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.mast{align-items:flex-start}.profile-table{font-size:.86rem}.profile-table th,.profile-table td{padding:7px 5px}}
+    @media(max-width:360px){.wrap{padding-inline:11px}.samplegrid,.ingredient-grid{grid-template-columns:1fr}.step{padding:9px}.gel-shell{padding:2px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phase{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast"><div class="mark">BIOLOGIE · Q2</div><div>Interaktives Lernmodell</div></header>
+    <section class="hero">
+      <div class="kicker">Genetik · Übungsfall</div>
+      <h1>Genetischer Fingerabdruck</h1>
+      <p>Verfolge eine fiktive DNA-Spur vom Probenmaterial über die PCR bis zum Bandenvergleich. Untersuche dabei, was STRs und VNTRs gemeinsam haben und worin sie sich unterscheiden.</p>
+      <div class="chips"><span class="tag">Fallanalyse</span><span class="tag">PCR</span><span class="tag">STR / VNTR</span><span class="tag">Elektrophorese</span></div>
+    </section>
+    <nav class="steps" role="tablist" aria-label="Lernschritte">
+      <button class="step" type="button" role="tab" id="tab-case" aria-controls="step-case" aria-selected="true"><small>1 · Fall</small>Die Proben</button>
+      <button class="step" type="button" role="tab" id="tab-pcr" aria-controls="step-pcr" aria-selected="false"><small>2 · Labor</small>PCR durchführen</button>
+      <button class="step" type="button" role="tab" id="tab-repeats" aria-controls="step-repeats" aria-selected="false"><small>3 · Marker</small>STRs und VNTRs</button>
+      <button class="step" type="button" role="tab" id="tab-gel" aria-controls="step-gel" aria-selected="false"><small>4 · Ergebnis</small>Elektrophorese</button>
+    </nav>
+
+    <section class="panel active" id="step-case" role="tabpanel" aria-labelledby="tab-case">
+      <div class="kicker">Schritt 1 von 4</div><h2>Eine Spur am Schullabor</h2>
+      <p class="lead">In einem fiktiven Fall wird nach einem Einbruch in das naturwissenschaftliche Schullabor eine Zellspur an einer Fensterscheibe gesichert. Drei Personen hatten Zugang zum Raum. Das Labor vergleicht die Spur mit freiwillig abgegebenen Referenzproben.</p>
+      <div class="casebox"><b>Dein Auftrag</b><p>Prüfe, welche Referenzprobe an allen drei untersuchten STR-Bereichen mit der Spur übereinstimmt. Die Übung vereinfacht die echte forensische Auswertung: Die Spur stammt hier von genau einer Person und die Profile sind vollständig.</p></div>
+      <h3>Probenübersicht</h3>
+      <div class="samplegrid">
+        <div class="sample"><span class="sample-code">Spur E-01</span><small>Zellspur von der Fensterscheibe</small></div>
+        <div class="sample"><span class="sample-code">Person A</span><small>Referenzprobe</small></div>
+        <div class="sample"><span class="sample-code">Person B</span><small>Referenzprobe</small></div>
+        <div class="sample"><span class="sample-code">Person C</span><small>Referenzprobe</small></div>
+      </div>
+      <p class="section-note">Alle Namen und Profile sind erfunden. Die Auswertung zeigt, ob ein Muster passt - sie beweist nicht, wann oder wie DNA an einen Ort gelangt ist.</p>
+      <div class="actions"><button class="btn primary" type="button" data-go="pcr">Weiter zur PCR</button></div>
+    </section>
+
+    <section class="panel" id="step-pcr" role="tabpanel" aria-labelledby="tab-pcr" hidden>
+      <div class="kicker">Schritt 2 von 4</div><h2>Die STR-Bereiche vervielfältigen</h2>
+      <p class="lead">Aus jeder Probe wird DNA isoliert. Die PCR vervielfältigt gezielt drei STR-Bereiche, damit die Fragmente anschließend gut nachweisbar sind. Für Spur und Referenzproben wird derselbe Ansatz jeweils in getrennten Reaktionsgefäßen vorbereitet.</p>
+      <div class="tube"><b>Virtuelles Reaktionsgefäß</b><div class="section-note">Die Matrizen-DNA aus Spur E-01 liegt bereits bereit. Tippe jede weitere Zutat an, um sie zum Ansatz hinzuzufügen.</div><div class="tube-chips" id="tube-chips"><span class="tube-chip">Matrizen-DNA · Spur E-01</span></div><div class="status" id="ingredient-status" aria-live="polite">Noch 4 Zutaten hinzufügen.</div></div>
+      <div class="ingredient-grid" id="ingredient-grid"></div>
+      <h3>Was macht die PCR?</h3>
+      <div class="phasebar" aria-label="PCR-Phasen">
+        <div class="phase" id="phase-den"><b>1 · Denaturierung</b><span class="temp">95 °C</span><small>Der DNA-Doppelstrang wird in Einzelstränge getrennt.</small></div>
+        <div class="phase" id="phase-ann"><b>2 · Hybridisierung</b><span class="temp">55 °C</span><small>Primer binden an die passenden Zielbereiche.</small></div>
+        <div class="phase" id="phase-ext"><b>3 · Polymerisierung</b><span class="temp">72 °C</span><small>Taq ergänzt freie Nukleotide und verlängert die Primer.</small></div>
+      </div>
+      <div class="copybox"><span>Ideales Modell nach 8 Zyklen:</span><span class="copycount" id="copy-count">1</span><span id="copy-label">DNA-Kopien</span></div>
+      <p class="section-note" id="pcr-note">Im vereinfachten Idealmodell verdoppelt sich die DNA-Menge in jedem Zyklus. In einer echten PCR ist die Ausbeute nicht dauerhaft exakt 100 % pro Zyklus.</p>
+      <div class="actions"><button class="btn primary" type="button" id="run-pcr">PCR starten</button><button class="btn" type="button" data-go="repeats">Weiter zu STR und VNTR</button></div>
+      <div class="status" id="pcr-status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="step-repeats" role="tabpanel" aria-labelledby="tab-repeats" hidden>
+      <div class="kicker">Schritt 3 von 4</div><h2>Was wird bei STRs und VNTRs verglichen?</h2>
+      <p class="lead">Beide Marker beruhen auf kurzen DNA-Motiven, die direkt hintereinander wiederholt sind. Menschen können an einem solchen Ort unterschiedlich viele Wiederholungen besitzen. Dadurch unterscheiden sich die Längen der DNA-Abschnitte.</p>
+      <div class="compare-grid">
+        <div class="compare-box"><h3>STR · short tandem repeat</h3><span class="metric">kurze Wiederholungseinheit</span><small>Im üblichen forensischen Sprachgebrauch meist 2 bis 6 Basenpaare pro Einheit. STR-Abschnitte lassen sich gut mit passenden Primern per PCR vervielfältigen.</small></div>
+        <div class="compare-box"><h3>VNTR · variable number of tandem repeats</h3><span class="metric">längere Wiederholungseinheit</span><small>Typische VNTR- bzw. Minisatelliten-Einheiten liegen ungefähr im Bereich von 8 bis 100 Basenpaaren; Definitionen können variieren. Klassische VNTR-Profile wurden häufig nach Restriktionsverdau und Southern Blot verglichen.</small></div>
+      </div>
+      <div class="callout"><b>Gemeinsamkeit und Unterschied</b><p>Beide sind tandemartige Wiederholungen mit variabler Kopienzahl. STR bezeichnet kurze Motive; VNTR wird meist für längere variable Wiederholungsbereiche verwendet. Die Fachgrenzen sind je nach Definition nicht vollkommen einheitlich. Heute beruhen viele forensische DNA-Profile auf PCR-amplifizierten STRs.</p></div>
+      <h3>Motiv und Wiederholungszahl erkunden</h3>
+      <div class="repeat-controls">
+        <label for="repeat-kind">Markerart</label><select id="repeat-kind"><option value="STR">STR - kurzes Motiv</option><option value="VNTR">VNTR - längeres Motiv</option></select>
+        <label for="repeat-count">Wiederholungen: <b id="repeat-count-value">4</b></label><input id="repeat-count" type="range" min="2" max="7" value="4">
+      </div>
+      <div class="sequence" id="sequence" aria-live="polite"></div>
+      <p class="equation" id="repeat-equation"></p>
+      <p class="section-note">Beispielmotive: GATA (4 bp) für ein STR-Modell und AGTCCTGATCGC (12 bp) für ein längeres VNTR-Modell. Die Länge der angrenzenden DNA ist hier konstant.</p>
+      <div class="actions"><button class="btn" type="button" data-go="pcr">Zurück zur PCR</button><button class="btn primary" type="button" data-go="gel">Weiter zur Elektrophorese</button></div>
+      <div class="sources"><b>Fachquellen:</b> <a href="https://www.nist.gov/glossary-term/31936" target="_blank" rel="noreferrer">NIST: STR-Definition</a> · <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=908011#page=150" target="_blank" rel="noreferrer">NIST: Forensic DNA Typing, VNTR/STR</a> · <a href="https://www.genome.gov/genetics-glossary/Microsatellite" target="_blank" rel="noreferrer">NHGRI: Microsatelliten</a></div>
+    </section>
+
+    <section class="panel" id="step-gel" role="tabpanel" aria-labelledby="tab-gel" hidden>
+      <div class="kicker">Schritt 4 von 4</div><h2>Die Banden der Elektrophorese vergleichen</h2>
+      <p class="lead">Nach der PCR werden DNA-Fragmente nach ihrer Länge getrennt. Kürzere Fragmente wandern im Gel weiter. Wähle einen STR-Bereich und vergleiche die Spuren mit den Referenzproben.</p>
+      <div class="locus-tabs" role="group" aria-label="STR-Bereich auswählen">
+        <button class="locus-btn" type="button" data-locus="0" aria-pressed="true">STR-1 · GATA</button>
+        <button class="locus-btn" type="button" data-locus="1" aria-pressed="false">STR-2 · CA</button>
+        <button class="locus-btn" type="button" data-locus="2" aria-pressed="false">STR-3 · AGAT</button>
+      </div>
+      <div class="gel-shell"><svg class="gel" id="gel" viewBox="0 0 820 390" role="img" aria-labelledby="gel-title gel-desc"><title id="gel-title">Elektrophorese-Banden der Proben</title><desc id="gel-desc">Vier Spuren: DNA-Spur E-01 und Referenzen von Personen A, B und C. Bandpositionen zeigen die Fragmentlänge.</desc><g id="gel-art"></g></svg></div>
+      <div class="legend"><span class="key"><i class="swatch"></i> gleiche Fragmentlänge</span><span class="key"><i class="swatch diff"></i> abweichende Bande</span><span class="key"><i class="swatch" style="background:#626a65"></i> andere Referenzprobe</span></div>
+      <p class="section-note" id="locus-readout" aria-live="polite"></p>
+      <table class="profile-table" aria-label="Fragmentlängen am ausgewählten STR-Bereich"><thead><tr><th>Probe</th><th>Wiederholungszahlen</th><th>Fragmentlängen (bp)</th></tr></thead><tbody id="profile-rows"></tbody></table>
+      <div class="answerbox"><label for="candidate">Welche Person passt an allen drei STR-Bereichen zur Spur?</label><select id="candidate"><option value="">Person auswählen</option><option value="A">Person A</option><option value="B">Person B</option><option value="C">Person C</option></select><label for="reason">Begründe deine Entscheidung mit dem Bandenmuster.</label><textarea id="reason" placeholder="Nenne die übereinstimmenden Bereiche und eine abweichende Probe."></textarea><button class="btn primary" type="button" id="check-result">Auswertung prüfen</button></div>
+      <div class="feedback" id="final-feedback" aria-live="polite"></div>
+      <div class="actions"><button class="btn" type="button" data-go="repeats">Zurück zu STR und VNTR</button><button class="btn" type="button" id="reset-model">Übung zurücksetzen</button></div>
+      <p class="section-note">Ein passendes Muster bedeutet hier: Die Probe ist mit der Person vereinbar. Es beweist nicht für sich allein, wer die DNA-Spur hinterlassen hat.</p>
+    </section>
+    <footer class="footer">Fiktives Lernmodell · Alle Profile und Fragmente sind erfunden · Darstellung nicht maßstabsgetreu</footer>
+  </div>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const ingredientData = [
+        ['primers', 'Zwei Primer', 'Begrenzen die STR-Zielbereiche und dienen als Startpunkte.'],
+        ['taq', 'Taq-Polymerase', 'Hitzestabiles Enzym, das neue DNA-Stränge aufbaut.'],
+        ['dntp', 'Freie Nukleotide', 'Bausteine für die neu entstehenden DNA-Stränge.'],
+        ['buffer', 'Reaktionspuffer', 'Sorgt für geeignete Bedingungen für das Enzym.']
+      ];
+      const loci = [
+        {name:'STR-1', motif:'GATA', unit:4, flank:100, genotypes:{E:[8,10],A:[8,11],B:[8,10],C:[8,10]}},
+        {name:'STR-2', motif:'CA', unit:2, flank:120, genotypes:{E:[12,15],A:[12,15],B:[12,14],C:[12,15]}},
+        {name:'STR-3', motif:'AGAT', unit:4, flank:160, genotypes:{E:[6,8],A:[6,8],B:[6,8],C:[6,8]}}
+      ];
+      const persons = [['E','Spur E-01'],['A','Person A'],['B','Person B'],['C','Person C']];
+      const state = {added:new Set(), pcrDone:false, locus:0, candidate:'', submitted:false};
+
+      function showStep(key) {
+        const ids = {case:'case',pcr:'pcr',repeats:'repeats',gel:'gel'};
+        document.querySelectorAll('.panel').forEach(panel => {
+          const active = panel.id === 'step-' + ids[key];
+          panel.classList.toggle('active', active);
+          panel.hidden = !active;
+        });
+        document.querySelectorAll('.step').forEach(tab => {
+          const active = tab.id === 'tab-' + ids[key];
+          tab.setAttribute('aria-selected', String(active));
+        });
+        window.scrollTo({top:0,behavior:'smooth'});
+        if (key === 'gel') drawGel(state.locus);
+      }
+      document.querySelectorAll('.step').forEach(tab => tab.addEventListener('click', () => showStep(tab.id.replace('tab-',''))));
+      document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => showStep(button.dataset.go)));
+
+      function renderIngredients() {
+        const grid = $('ingredient-grid');
+        grid.replaceChildren();
+        ingredientData.forEach(([id,name,desc]) => {
+          const tile = document.createElement('div'); tile.className = 'ingredient' + (state.added.has(id) ? ' added' : '');
+          const title = document.createElement('b'); title.textContent = name;
+          const detail = document.createElement('small'); detail.textContent = desc;
+          const button = document.createElement('button'); button.type = 'button'; button.textContent = state.added.has(id) ? '✓ Hinzugefügt · entfernen' : '＋ Hinzufügen';
+          button.setAttribute('aria-pressed',String(state.added.has(id)));
+          button.addEventListener('click', () => { state.added.has(id) ? state.added.delete(id) : state.added.add(id); state.pcrDone=false; $('copy-count').textContent='1'; $('pcr-status').textContent=''; renderIngredients(); });
+          tile.append(title,detail,button); grid.append(tile);
+        });
+        const chips = $('tube-chips'); chips.replaceChildren();
+        const dna = document.createElement('span'); dna.className='tube-chip'; dna.textContent='Matrizen-DNA · Spur E-01'; chips.append(dna);
+        ingredientData.filter(x => state.added.has(x[0])).forEach(x => {const chip=document.createElement('span');chip.className='tube-chip';chip.textContent='✓ '+x[1];chips.append(chip)});
+        const remaining = ingredientData.length - state.added.size;
+        $('ingredient-status').textContent = remaining ? `Noch ${remaining} Zutat${remaining===1?'':'en'} hinzufügen.` : 'Alle Bestandteile sind bereit.';
+        $('ingredient-status').className = 'status ' + (remaining ? 'hint' : 'ok');
+        $('run-pcr').disabled = remaining > 0;
+      }
+
+      function runPCR() {
+        if (state.added.size !== ingredientData.length) return;
+        const button = $('run-pcr'); button.disabled = true;
+        const phases = ['phase-den','phase-ann','phase-ext'];
+        let cycle = 0;
+        $('pcr-status').textContent = 'PCR läuft: Denaturierung, Hybridisierung und Polymerisierung ...';
+        const timer = window.setInterval(() => {
+          phases.forEach(id => $(id).classList.remove('current'));
+          $(phases[cycle % 3]).classList.add('current');
+          cycle++;
+          const completed = Math.min(8,Math.floor(cycle/3));
+          if (completed > 0) $('copy-count').textContent = (2 ** completed).toLocaleString('de-DE');
+          if (cycle >= 24) {
+            window.clearInterval(timer); phases.forEach(id => $(id).classList.remove('current'));
+            $('copy-count').textContent='256'; $('pcr-status').textContent='PCR abgeschlossen: Die drei STR-Bereiche der Proben sind vervielfältigt.';
+            $('pcr-status').className='status ok'; state.pcrDone=true; button.disabled=false;
+          }
+        },180);
+      }
+      $('run-pcr').addEventListener('click',runPCR);
+
+      function updateRepeatDemo() {
+        const type = $('repeat-kind').value;
+        const count = Number($('repeat-count').value);
+        const motif = type === 'STR' ? 'GATA' : 'AGTCCTGATCGC';
+        const unit = motif.length;
+        $('repeat-count-value').textContent=String(count);
+        const sequence=$('sequence'); sequence.replaceChildren();
+        for(let i=0;i<count;i++){const span=document.createElement('span');span.className='repeat-unit';span.textContent=motif;sequence.append(span)}
+        $('repeat-equation').textContent=`${count} Wiederholungen × ${unit} bp = ${count*unit} bp Wiederholungsbereich`;
+      }
+      $('repeat-kind').addEventListener('change',updateRepeatDemo);
+      $('repeat-count').addEventListener('input',updateRepeatDemo);
+
+      function fragmentLengths(locus, person) {
+        return locus.genotypes[person].map(repeats => locus.flank + repeats*locus.unit).sort((a,b)=>a-b);
+      }
+      function drawGel(index) {
+        state.locus=index;
+        const locus=loci[index]; const selected=$('candidate').value;
+        document.querySelectorAll('[data-locus]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.locus)===index)));
+        const art=$('gel-art'); art.replaceChildren();
+        const ns='http://www.w3.org/2000/svg';
+        const mk=(name,attrs,text)=>{const el=document.createElementNS(ns,name);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,String(v)));if(text)el.textContent=text;return el};
+        const all=persons.flatMap(([id])=>fragmentLengths(locus,id));
+        const min=Math.min(...all),max=Math.max(...all); const ymin=302,ymax=95;
+        const yFor=size => max===min ? 190 : ymin-(size-min)/(max-min)*(ymin-ymax);
+        art.append(mk('rect',{x:102,y:64,width:680,height:252,rx:9,class:'background'}));
+        const centers=[190,365,540,715];
+        const unique=[...new Set(all)].sort((a,b)=>b-a);
+        unique.forEach(size=>{const y=yFor(size);art.append(mk('line',{x1:104,y1:y,x2:780,y2:y,class:'guide'}));art.append(mk('text',{x:92,y:y+4,'text-anchor':'end',class:'small-label'},String(size)));});
+        art.append(mk('line',{x1:102,y1:76,x2:102,y2:316,class:'axis'}));
+        art.append(mk('text',{x:25,y:76,class:'small-label'},'Fragmentlänge (bp)'));
+        persons.forEach(([id,label],laneIndex)=>{
+          const x=centers[laneIndex];
+          art.append(mk('text',{x,y:42,class:'lane-label'},label));
+          art.append(mk('rect',{x:x-27,y:68,width:54,height:9,rx:2,fill:'#fff',stroke:'#666','stroke-width':1}));
+          art.append(mk('line',{x1:x,y1:77,x2:x,y2:316,class:'guide'}));
+          const sizes=fragmentLengths(locus,id); const trace=new Set(fragmentLengths(locus,'E')); const match=trace.size===new Set(sizes).size && [...trace].every(v=>sizes.includes(v));
+          sizes.forEach(size=>{
+            let cls='neutral';
+            if(selected && (id==='E'||id===selected)) cls=trace.has(size)&&sizes.includes(size)?'match':'diff';
+            const line=mk('line',{x1:x-30,x2:x+30,y1:yFor(size),y2:yFor(size),class:'band '+cls,'data-tooltip':`${label}: ${size} bp`,'aria-label':`${label}: ${size} Basenpaare`});
+            art.append(line);
+          });
+          if(id===selected){art.append(mk('text',{x,y:338,class:'lane-label'},'Vergleich'));}
+        });
+        $('gel-title').textContent=`${locus.name} (${locus.motif}, ${locus.unit} bp): Spur und Referenzen`;
+        $('gel-desc').textContent=`Elektrophorese für ${locus.name}. Jede Probe zeigt zwei Allele. Kürzere Fragmente wandern weiter nach unten.`;
+        $('locus-readout').textContent=state.pcrDone ? `${locus.name}: Motiv ${locus.motif} (${locus.unit} bp pro Wiederholung). Die Flankenlänge beträgt im Modell ${locus.flank} bp.` : 'Führe zuerst die PCR durch, dann kannst du die Bandenprofile auswerten.';
+        const body=$('profile-rows');body.replaceChildren();
+        persons.forEach(([id,label])=>{const tr=document.createElement('tr');const td1=document.createElement('td');td1.textContent=label;const td2=document.createElement('td');td2.textContent=locus.genotypes[id].join(' / ');const td3=document.createElement('td');td3.textContent=fragmentLengths(locus,id).join(' / ');tr.append(td1,td2,td3);body.append(tr)});
+      }
+      document.querySelectorAll('[data-locus]').forEach(button=>button.addEventListener('click',()=>drawGel(Number(button.dataset.locus))));
+      $('candidate').addEventListener('change',()=>drawGel(state.locus));
+      $('check-result').addEventListener('click',()=>{
+        const person=$('candidate').value; const reason=$('reason').value.trim().toLowerCase(); const feedback=$('final-feedback');
+        if(!person){feedback.textContent='Wähle zuerst eine Vergleichsprobe aus.';feedback.className='feedback hint';return}
+        if(!state.pcrDone){feedback.textContent='Führe zuerst die PCR durch. Danach kannst du die Banden vergleichen.';feedback.className='feedback hint';return}
+        const answerTokens=['alle drei','3 str','drei str','str-1','str-2','str-3','überein','gleich','band','abweich'];
+        const reasonOk=answerTokens.some(token=>reason.includes(token));
+        if(person==='C' && reasonOk){feedback.textContent='Richtig: Person C stimmt in allen drei STR-Bereichen mit der Spur überein. Person A weicht bei STR-1 ab, Person B bei STR-2. Das Profil macht Person C im vereinfachten Modell mit der Spur vereinbar, ist aber für sich allein kein Beweis.';feedback.className='feedback ok'}
+        else if(person==='C'){feedback.textContent='Die Auswahl passt. Ergänze noch eine Begründung: Vergleiche alle drei STR-Bereiche und nenne, wo Person A oder B abweicht.';feedback.className='feedback hint'}
+        else {feedback.textContent=`Noch nicht ganz: ${person==='A'?'Person A weicht bei STR-1 ab.':'Person B weicht bei STR-2 ab.'} Vergleiche die Fragmentlängen an allen drei STR-Bereichen.`;feedback.className='feedback hint'}
+      });
+      $('reset-model').addEventListener('click',()=>{
+        state.added.clear();state.pcrDone=false;state.locus=0;$('candidate').value='';$('reason').value='';$('final-feedback').textContent='';$('copy-count').textContent='1';$('pcr-status').textContent='';document.querySelectorAll('.phase').forEach(el=>el.classList.remove('current'));renderIngredients();drawGel(0);showStep('case');
+      });
+      renderIngredients();updateRepeatDemo();drawGel(0);
+    })();
+  </script>
+</body>
+</html>
